@@ -39,6 +39,16 @@ I build practical tools, explore infrastructure, and contribute improvements to 
   [![](https://img.shields.io/badge/-Markdown-003545?style=flat-square&logo=markdown&logoColor=white)](https://daringfireball.net/projects/markdown/)
 </p>
 
+---
+
+### Contribution Snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wjc2821296948/wjc2821296948/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/wjc2821296948/wjc2821296948/output/github-contribution-grid-snake.svg" />
+  <img alt="GitHub contribution grid snake animation" src="https://raw.githubusercontent.com/wjc2821296948/wjc2821296948/output/github-contribution-grid-snake.svg" />
+</picture>
+
 <div align="center">
 
 <img height="165" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=wjc2821296948&theme=default" alt="GitHub statistics for @wjc2821296948" />
