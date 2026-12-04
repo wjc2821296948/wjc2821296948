@@ -12,7 +12,7 @@ I build practical tools, explore infrastructure, and contribute improvements to 
 [![Website](https://img.shields.io/badge/Website-lrate.top-2563eb?style=flat-square&logo=googlechrome&logoColor=white)](https://lrate.top)
 [![Email](https://img.shields.io/badge/Email-wjc%40lrate.top-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:wjc@lrate.top)
 
-[![](https://img.shields.io/badge/Windows-11-2376bc?style=flat-square&logo=windows&logoColor=ffffff)](https://www.microsoft.com/windows/get-windows-11)
+[![](https://img.shields.io/badge/Windows-11%20Pro-2376bc?style=flat-square&logo=windows&logoColor=ffffff)](https://www.microsoft.com/windows/get-windows-11)
 [![](https://img.shields.io/badge/Linux-Debian%2012-red?style=flat-square&logo=Debian&logoColor=%23A81D33)](https://www.debian.org)
 [![](https://img.shields.io/badge/IDE-Visual%20Studio%20Code-blue?style=flat-square&logo=visual-studio-code&logoColor=ffffff)](https://code.visualstudio.com/)
 </div>
@@ -38,10 +38,6 @@ I build practical tools, explore infrastructure, and contribute improvements to 
   [![](https://img.shields.io/badge/-Redis-dc382d?style=flat-square&logo=redis&logoColor=white)](https://redis.io/)
   [![](https://img.shields.io/badge/-Markdown-003545?style=flat-square&logo=markdown&logoColor=white)](https://daringfireball.net/projects/markdown/)
 </p>
-
----
-
-### Contribution Snake
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/wjc2821296948/wjc2821296948/output/github-contribution-grid-snake-dark.svg" />
