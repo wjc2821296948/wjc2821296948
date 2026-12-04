@@ -83,9 +83,9 @@ def svg_card(totals: dict[str, int]) -> str:
     requests = totals["total_api_requests"]
     response_ms = totals["total_response_time_ms"]
     timed = totals["total_timed_requests"]
-    successful = totals["total_successful_requests"]
+    successful = totals.get("total_successful_requests")
 
-    if "total_successful_requests" not in totals:
+    if successful is None:
         coverage = "Timed request coverage: unavailable"
     else:
         coverage = f"Timed: {compact(timed)} / {compact(successful)} successful requests"
