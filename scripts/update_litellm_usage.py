@@ -141,6 +141,7 @@ def main() -> None:
     totals = {key: 0 for key in METRIC_KEYS}
     page = 1
     total_pages = None
+    successful_count_available = True
     max_pages = 1000
 
     while True:
@@ -158,6 +159,8 @@ def main() -> None:
         elif number(metadata.get("total_pages", total_pages)) != total_pages:
             raise RuntimeError("Pagination metadata changed during the query")
 
+        if "total_successful_requests" not in metadata:
+            successful_count_available = False
         for key in METRIC_KEYS:
             if key in metadata:
                 totals[key] += number(metadata[key])
@@ -172,7 +175,7 @@ def main() -> None:
         page += 1
 
     # A missing successful-request count is displayed as unavailable, not fabricated.
-    if not any("total_successful_requests" in (fetch_page(base_url, api_key, 1)["metadata"])):
+    if not successful_count_available:
         totals.pop("total_successful_requests", None)
 
     output = Path("dist/litellm-usage.svg")
