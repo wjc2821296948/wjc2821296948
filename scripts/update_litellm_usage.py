@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Generate a public aggregate LiteLLM usage card from daily activity metadata."""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+
+PAGE_SIZE = 1000
+START_DATE = os.environ.get("LITELLM_START_DATE", "2020-01-01")
+END_DATE = datetime.now(timezone.utc).date().isoformat()
+METRIC_KEYS = (
+    "total_prompt_tokens",
+    "total_completion_tokens",
+    "total_tokens",
+    "total_api_requests",
+    "total_response_time_ms",
+    "total_timed_requests",
+    "total_successful_requests",
+)
+
+
+def fetch_page(base_url: str, api_key: str, page: int) -> dict:
+    query = urllib.parse.urlencode(
+        {
+            "start_date": START_DATE,
+            "end_date": END_DATE,
+            "page": page,
+            "page_size": PAGE_SIZE,
+        }
+    )
+    url = f"{base_url.rstrip('/')}/user/daily/activity?{query}"
+    request = urllib.request.Request(
+        url,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Accept": "application/json",
+            "User-Agent": "github-profile-litellm-usage/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            payload = response.read()
+    except urllib.error.HTTPError as exc:
+        # Never print the response body: it may contain account or proxy details.
+        raise RuntimeError(f"LiteLLM API returned HTTP {exc.code}") from None
+    except (urllib.error.URLError, TimeoutError) as exc:
+        raise RuntimeError(f"LiteLLM API request failed: {type(exc).__name__}") from None
+
+    try:
+        data = json.loads(payload)
+    except json.JSONDecodeError:
+        raise RuntimeError("LiteLLM API returned invalid JSON") from None
+    if not isinstance(data, dict) or not isinstance(data.get("metadata"), dict):
+        raise RuntimeError("LiteLLM API response is missing metadata")
+    return data
+
+
+def number(value: object) -> int:
+    if value is None:
+        return 0
+    try:
+        return int(float(value))
+    except (TypeError, ValueError, OverflowError):
+        raise RuntimeError("LiteLLM API returned a non-numeric aggregate") from None
+
+
+def compact(value: int) -> str:
+    return f"{value:,}"
+
+
+def svg_card(totals: dict[str, int]) -> str:
+    tokens = totals["total_tokens"]
+    prompt = totals["total_prompt_tokens"]
+    completion = totals["total_completion_tokens"]
+    requests = totals["total_api_requests"]
+    response_ms = totals["total_response_time_ms"]
+    timed = totals["total_timed_requests"]
+    successful = totals["total_successful_requests"]
+
+    if "total_successful_requests" not in totals:
+        coverage = "Timed request coverage: unavailable"
+    else:
+        coverage = f"Timed: {compact(timed)} / {compact(successful)} successful requests"
+
+    duration = f"{response_ms / 3_600_000:,.2f} h"
+    metrics = [
+        ("TOTAL TOKENS", compact(tokens)),
+        ("INPUT TOKENS", compact(prompt)),
+        ("OUTPUT TOKENS", compact(completion)),
+        ("API REQUESTS", compact(requests)),
+        ("SUCCESSFUL REQUEST TIME", duration),
+    ]
+    positions = [36, 216, 396, 576, 756]
+    blocks = []
+    for (label, value), x in zip(metrics, positions):
+        blocks.append(
+            f'<g transform="translate({x},0)">'
+            f'<text class="label" x="0" y="88">{html.escape(label)}</text>'
+            f'<text class="value" x="0" y="128">{html.escape(value)}</text>'
+            f"</g>"
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
+<title id="title">LiteLLM global usage</title>
+<desc id="desc">Aggregate LiteLLM usage from {START_DATE} through {END_DATE}.</desc>
+<style>
+  .bg {{ fill: #0d1117; }}
+  .panel {{ fill: #161b22; stroke: #30363d; }}
+  .heading {{ fill: #f0f6fc; font: 600 18px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
+  .label {{ fill: #8b949e; font: 600 10px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; letter-spacing: .5px; }}
+  .value {{ fill: #f0f6fc; font: 600 18px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
+  .foot {{ fill: #8b949e; font: 11px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
+  @media (prefers-color-scheme: light) {{
+    .bg {{ fill: #ffffff; }} .panel {{ fill: #f6f8fa; stroke: #d0d7de; }}
+    .heading,.value {{ fill: #1f2328; }} .label,.foot {{ fill: #59636e; }}
+  }}
+</style>
+<rect class="bg" x="0" y="0" width="900" height="190" rx="12"/>
+<rect class="panel" x="1" y="1" width="898" height="188" rx="11"/>
+<text class="heading" x="36" y="40">LiteLLM · Global Usage</text>
+{''.join(blocks)}
+<text class="foot" x="36" y="166">{html.escape(coverage)} · Successful non-internal request time only · {START_DATE} — {END_DATE} UTC</text>
+</svg>
+"""
+
+
+def main() -> None:
+    base_url = os.environ.get("LITELLM_BASE_URL", "").strip()
+    api_key = os.environ.get("LITELLM_MASTER_KEY", "").strip()
+    if not base_url or not api_key:
+        raise RuntimeError("LITELLM_BASE_URL and LITELLM_MASTER_KEY are required")
+
+    totals = {key: 0 for key in METRIC_KEYS}
+    page = 1
+    total_pages = None
+    max_pages = 1000
+
+    while True:
+        if page > max_pages:
+            raise RuntimeError("Pagination exceeded the safety limit")
+        response = fetch_page(base_url, api_key, page)
+        metadata = response["metadata"]
+
+        if total_pages is None:
+            total_pages = number(metadata.get("total_pages", 1))
+            if total_pages < 1:
+                total_pages = 1
+            if total_pages > max_pages:
+                raise RuntimeError("API reported an unexpectedly large page count")
+        elif number(metadata.get("total_pages", total_pages)) != total_pages:
+            raise RuntimeError("Pagination metadata changed during the query")
+
+        for key in METRIC_KEYS:
+            if key in metadata:
+                totals[key] += number(metadata[key])
+            elif key in ("total_prompt_tokens", "total_completion_tokens",
+                         "total_tokens", "total_api_requests", "total_response_time_ms",
+                         "total_timed_requests"):
+                raise RuntimeError(f"LiteLLM metadata is missing {key}")
+
+        print(f"Fetched daily-activity page {page}/{total_pages}")
+        if page >= total_pages or metadata.get("has_more") is False:
+            break
+        page += 1
+
+    # A missing successful-request count is displayed as unavailable, not fabricated.
+    if not any("total_successful_requests" in (fetch_page(base_url, api_key, 1)["metadata"])):
+        totals.pop("total_successful_requests", None)
+
+    output = Path("dist/litellm-usage.svg")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(svg_card(totals), encoding="utf-8")
+    print(f"Generated {output}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
