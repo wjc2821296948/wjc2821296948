@@ -12,6 +12,9 @@ I build practical tools, explore infrastructure, and contribute improvements to 
 [![Website](https://img.shields.io/badge/Website-lrate.top-2563eb?style=flat-square&logo=googlechrome&logoColor=white)](https://lrate.top)
 [![Email](https://img.shields.io/badge/Email-wjc%40lrate.top-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:wjc@lrate.top)
 
+[![](https://img.shields.io/badge/Windows-11-2376bc?style=flat-square&logo=windows&logoColor=ffffff)](https://www.microsoft.com/windows/get-windows-11)
+[![](https://img.shields.io/badge/Linux-Debian%2012-red?style=flat-square&logo=Debian&logoColor=%23A81D33)](https://www.debian.org)
+[![](https://img.shields.io/badge/IDE-Visual%20Studio%20Code-blue?style=flat-square&logo=visual-studio-code&logoColor=ffffff)](https://code.visualstudio.com/)
 </div>
 
 ---
@@ -27,6 +30,13 @@ I build practical tools, explore infrastructure, and contribute improvements to 
   <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222" alt="JavaScript" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  
+  [![](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=ffffff)](https://www.docker.com/)
+  [![](https://img.shields.io/badge/-MySQL-003545?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
+  [![](https://img.shields.io/badge/-Git-f05032?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/)
+  [![](https://img.shields.io/badge/-Nginx-269539?style=flat-square&logo=nginx&logoColor=ffffff)](https://nginx.org/)
+  [![](https://img.shields.io/badge/-Redis-dc382d?style=flat-square&logo=redis&logoColor=white)](https://redis.io/)
+  [![](https://img.shields.io/badge/-Markdown-003545?style=flat-square&logo=markdown&logoColor=white)](https://daringfireball.net/projects/markdown/)
 </p>
 
 <div align="center">
