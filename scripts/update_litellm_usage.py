@@ -132,8 +132,7 @@ def svg_card(totals: dict[str, int]) -> str:
 </style>
 <rect class="bg" x="0" y="0" width="900" height="190" rx="12"/>
 <rect class="panel" x="1" y="1" width="898" height="188" rx="11"/>
-<text class="heading-cn" x="36" y="24">全局用量</text>
-<text class="heading" x="36" y="46">LiteLLM · Global Usage</text>
+<text class="heading" x="36" y="46">Global Usage</text>
 {''.join(blocks)}
 <text class="foot-cn" x="36" y="158">{html.escape(coverage_cn)} · 耗时仅统计成功的非内部请求 · 统计范围：{START_DATE} — {END_DATE} UTC</text>
 <text class="foot" x="36" y="176">{html.escape(coverage_en)} · Successful non-internal request time only · Range: {START_DATE} — {END_DATE} UTC</text>
