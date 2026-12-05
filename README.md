@@ -20,7 +20,7 @@ I build practical tools, explore infrastructure, and contribute improvements to 
 
 ---
 
-### LiteLLM Global Usage
+### Vibe Usage
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/wjc2821296948/wjc2821296948/output/litellm-usage.svg" alt="LiteLLM global usage statistics" />
