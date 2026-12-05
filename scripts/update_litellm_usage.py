@@ -86,25 +86,29 @@ def svg_card(totals: dict[str, int]) -> str:
     successful = totals.get("total_successful_requests")
 
     if successful is None:
-        coverage = "Timed request coverage: unavailable"
+        coverage_cn = "计时覆盖率：暂无数据"
+        coverage_en = "Timed request coverage: unavailable"
     else:
-        coverage = f"Timed: {compact(timed)} / {compact(successful)} successful requests"
+        coverage_cn = f"计时覆盖：{compact(timed)} / {compact(successful)} 个成功请求"
+        coverage_en = f"Timed: {compact(timed)} / {compact(successful)} successful requests"
 
     duration = f"{response_ms / 3_600_000:,.2f} h"
     metrics = [
-        ("TOTAL TOKENS", compact(tokens)),
-        ("INPUT TOKENS", compact(prompt)),
-        ("OUTPUT TOKENS", compact(completion)),
-        ("API REQUESTS", compact(requests)),
-        ("SUCCESSFUL REQUEST TIME", duration),
+        ("总 Token 数", "TOTAL TOKENS", compact(tokens)),
+        ("输入 Token 数", "INPUT TOKENS", compact(prompt)),
+        ("输出 Token 数", "OUTPUT TOKENS", compact(completion)),
+        ("API 请求数", "API REQUESTS", compact(requests)),
+        ("成功请求耗时", "SUCCESSFUL REQUEST TIME", duration),
     ]
-    positions = [36, 216, 396, 576, 756]
+    # The final label is longer; reserve extra room on the right edge.
+    positions = [36, 216, 396, 576, 720]
     blocks = []
-    for (label, value), x in zip(metrics, positions):
+    for (label_cn, label_en, value), x in zip(metrics, positions):
         blocks.append(
             f'<g transform="translate({x},0)">'
-            f'<text class="label" x="0" y="88">{html.escape(label)}</text>'
-            f'<text class="value" x="0" y="128">{html.escape(value)}</text>'
+            f'<text class="label-cn" x="0" y="76">{html.escape(label_cn)}</text>'
+            f'<text class="label" x="0" y="96">{html.escape(label_en)}</text>'
+            f'<text class="value" x="0" y="132">{html.escape(value)}</text>'
             f"</g>"
         )
 
@@ -114,10 +118,13 @@ def svg_card(totals: dict[str, int]) -> str:
 <style>
   .bg {{ fill: #0d1117; }}
   .panel {{ fill: #161b22; stroke: #30363d; }}
+  .heading-cn {{ fill: #8b949e; font: 500 12px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
   .heading {{ fill: #f0f6fc; font: 600 18px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
+  .label-cn {{ fill: #c9d1d9; font: 500 11px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
   .label {{ fill: #8b949e; font: 600 10px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; letter-spacing: .5px; }}
   .value {{ fill: #f0f6fc; font: 600 18px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
-  .foot {{ fill: #8b949e; font: 11px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
+  .foot-cn {{ fill: #c9d1d9; font: 10px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
+  .foot {{ fill: #8b949e; font: 10px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
   @media (prefers-color-scheme: light) {{
     .bg {{ fill: #ffffff; }} .panel {{ fill: #f6f8fa; stroke: #d0d7de; }}
     .heading,.value {{ fill: #1f2328; }} .label,.foot {{ fill: #59636e; }}
@@ -125,9 +132,11 @@ def svg_card(totals: dict[str, int]) -> str:
 </style>
 <rect class="bg" x="0" y="0" width="900" height="190" rx="12"/>
 <rect class="panel" x="1" y="1" width="898" height="188" rx="11"/>
-<text class="heading" x="36" y="40">LiteLLM · Global Usage</text>
+<text class="heading-cn" x="36" y="24">全局用量</text>
+<text class="heading" x="36" y="46">LiteLLM · Global Usage</text>
 {''.join(blocks)}
-<text class="foot" x="36" y="166">{html.escape(coverage)} · Successful non-internal request time only · {START_DATE} — {END_DATE} UTC</text>
+<text class="foot-cn" x="36" y="158">{html.escape(coverage_cn)} · 耗时仅统计成功的非内部请求 · 统计范围：{START_DATE} — {END_DATE} UTC</text>
+<text class="foot" x="36" y="176">{html.escape(coverage_en)} · Successful non-internal request time only · Range: {START_DATE} — {END_DATE} UTC</text>
 </svg>
 """
 
