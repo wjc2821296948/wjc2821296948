@@ -8,8 +8,9 @@ on:
 permissions:
   contents: write
 
+# Share the publisher lock with the contribution-snake workflow.
 concurrency:
-  group: litellm-usage-card
+  group: profile-output-publish
   cancel-in-progress: false
 
 jobs:
@@ -32,4 +33,5 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: output
           publish_dir: dist
+          keep_files: true
           commit_message: "chore: update LiteLLM usage card"
