@@ -127,7 +127,7 @@ def svg_card(totals: dict[str, int]) -> str:
   .foot {{ fill: #8b949e; font: 10px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif; }}
   @media (prefers-color-scheme: light) {{
     .bg {{ fill: #ffffff; }} .panel {{ fill: #f6f8fa; stroke: #d0d7de; }}
-    .heading,.value {{ fill: #1f2328; }} .label,.foot {{ fill: #59636e; }}
+    .heading,.value {{ fill: #1f2328; }} .heading-cn,.label-cn,.foot-cn,.label,.foot {{ fill: #59636e; }}
   }}
 </style>
 <rect class="bg" x="0" y="0" width="900" height="190" rx="12"/>
