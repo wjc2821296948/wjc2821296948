@@ -13,6 +13,11 @@ on:
 permissions:
   contents: write
 
+# Serialize both publishers because they write to the same output branch.
+concurrency:
+  group: profile-output-publish
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
@@ -32,4 +37,5 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: output
           publish_dir: dist
+          keep_files: true
           commit_message: "chore: update contribution snake"
