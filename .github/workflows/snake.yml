@@ -2,7 +2,7 @@ name: Generate contribution snake
 
 on:
   schedule:
-    - cron: "17 */12 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches:
