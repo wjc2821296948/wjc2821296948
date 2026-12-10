@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
 <title id="title">LiteLLM global usage</title>
-<desc id="desc">Aggregate LiteLLM usage from 2020-01-01 through 2026-12-09.</desc>
+<desc id="desc">Aggregate LiteLLM usage from 2020-01-01 through 2026-12-10.</desc>
 <style>
   .bg { fill: #0d1117; }
   .panel { fill: #161b22; stroke: #30363d; }
@@ -19,7 +19,7 @@
 <rect class="bg" x="0" y="0" width="900" height="190" rx="12"/>
 <rect class="panel" x="1" y="1" width="898" height="188" rx="11"/>
 <text class="heading" x="36" y="46">Global Usage</text>
-<g transform="translate(36,0)"><text class="label-cn" x="0" y="76">总 Token 数</text><text class="label" x="0" y="96">TOTAL TOKENS</text><text class="value" x="0" y="132">1,989,922,743</text></g><g transform="translate(216,0)"><text class="label-cn" x="0" y="76">输入 Token 数</text><text class="label" x="0" y="96">INPUT TOKENS</text><text class="value" x="0" y="132">1,971,573,508</text></g><g transform="translate(396,0)"><text class="label-cn" x="0" y="76">输出 Token 数</text><text class="label" x="0" y="96">OUTPUT TOKENS</text><text class="value" x="0" y="132">18,349,235</text></g><g transform="translate(576,0)"><text class="label-cn" x="0" y="76">API 请求数</text><text class="label" x="0" y="96">API REQUESTS</text><text class="value" x="0" y="132">24,392</text></g><g transform="translate(720,0)"><text class="label-cn" x="0" y="76">成功请求耗时</text><text class="label" x="0" y="96">SUCCESSFUL REQUEST TIME</text><text class="value" x="0" y="132">130.09 h</text></g>
-<text class="foot-cn" x="36" y="158">计时覆盖：7,024 / 20,683 个成功请求 · 耗时仅统计成功的非内部请求 · 统计范围：2020-01-01 — 2026-12-09 UTC</text>
-<text class="foot" x="36" y="176">Timed: 7,024 / 20,683 successful requests · Successful non-internal request time only · Range: 2020-01-01 — 2026-12-09 UTC</text>
+<g transform="translate(36,0)"><text class="label-cn" x="0" y="76">总 Token 数</text><text class="label" x="0" y="96">TOTAL TOKENS</text><text class="value" x="0" y="132">2,027,044,136</text></g><g transform="translate(216,0)"><text class="label-cn" x="0" y="76">输入 Token 数</text><text class="label" x="0" y="96">INPUT TOKENS</text><text class="value" x="0" y="132">2,008,512,168</text></g><g transform="translate(396,0)"><text class="label-cn" x="0" y="76">输出 Token 数</text><text class="label" x="0" y="96">OUTPUT TOKENS</text><text class="value" x="0" y="132">18,531,968</text></g><g transform="translate(576,0)"><text class="label-cn" x="0" y="76">API 请求数</text><text class="label" x="0" y="96">API REQUESTS</text><text class="value" x="0" y="132">24,711</text></g><g transform="translate(720,0)"><text class="label-cn" x="0" y="76">成功请求耗时</text><text class="label" x="0" y="96">SUCCESSFUL REQUEST TIME</text><text class="value" x="0" y="132">138.49 h</text></g>
+<text class="foot-cn" x="36" y="158">计时覆盖：7,336 / 20,995 个成功请求 · 耗时仅统计成功的非内部请求 · 统计范围：2020-01-01 — 2026-12-10 UTC</text>
+<text class="foot" x="36" y="176">Timed: 7,336 / 20,995 successful requests · Successful non-internal request time only · Range: 2020-01-01 — 2026-12-10 UTC</text>
 </svg>
