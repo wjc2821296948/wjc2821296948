@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
 <title id="title">LiteLLM global usage</title>
-<desc id="desc">Aggregate LiteLLM usage from 2020-01-01 through 2026-12-10.</desc>
+<desc id="desc">Aggregate LiteLLM usage from 2020-01-01 through 2026-12-11.</desc>
 <style>
   .bg { fill: #0d1117; }
   .panel { fill: #161b22; stroke: #30363d; }
@@ -20,6 +20,6 @@
 <rect class="panel" x="1" y="1" width="898" height="188" rx="11"/>
 <text class="heading" x="36" y="46">Global Usage</text>
 <g transform="translate(36,0)"><text class="label-cn" x="0" y="76">总 Token 数</text><text class="label" x="0" y="96">TOTAL TOKENS</text><text class="value" x="0" y="132">2,027,046,689</text></g><g transform="translate(216,0)"><text class="label-cn" x="0" y="76">输入 Token 数</text><text class="label" x="0" y="96">INPUT TOKENS</text><text class="value" x="0" y="132">2,008,514,710</text></g><g transform="translate(396,0)"><text class="label-cn" x="0" y="76">输出 Token 数</text><text class="label" x="0" y="96">OUTPUT TOKENS</text><text class="value" x="0" y="132">18,531,979</text></g><g transform="translate(576,0)"><text class="label-cn" x="0" y="76">API 请求数</text><text class="label" x="0" y="96">API REQUESTS</text><text class="value" x="0" y="132">24,712</text></g><g transform="translate(720,0)"><text class="label-cn" x="0" y="76">成功请求耗时</text><text class="label" x="0" y="96">SUCCESSFUL REQUEST TIME</text><text class="value" x="0" y="132">138.49 h</text></g>
-<text class="foot-cn" x="36" y="158">计时覆盖：7,337 / 20,996 个成功请求 · 耗时仅统计成功的非内部请求 · 统计范围：2020-01-01 — 2026-12-10 UTC</text>
-<text class="foot" x="36" y="176">Timed: 7,337 / 20,996 successful requests · Successful non-internal request time only · Range: 2020-01-01 — 2026-12-10 UTC</text>
+<text class="foot-cn" x="36" y="158">计时覆盖：7,337 / 20,996 个成功请求 · 耗时仅统计成功的非内部请求 · 统计范围：2020-01-01 — 2026-12-11 UTC</text>
+<text class="foot" x="36" y="176">Timed: 7,337 / 20,996 successful requests · Successful non-internal request time only · Range: 2020-01-01 — 2026-12-11 UTC</text>
 </svg>
