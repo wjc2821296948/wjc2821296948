@@ -14,8 +14,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 PAGE_SIZE = 1000
-START_DATE = os.environ.get("LITELLM_START_DATE", "2020-01-01")
-END_DATE = datetime.now(timezone.utc).date().isoformat()
+START_DATE = os.environ.get("LITELLM_START_DATE", "2025-06-30")
+QUERY_END_DATE = datetime.now(timezone.utc).date().isoformat()
 METRIC_KEYS = (
     "total_prompt_tokens",
     "total_completion_tokens",
@@ -31,7 +31,7 @@ def fetch_page(base_url: str, api_key: str, page: int) -> dict:
     query = urllib.parse.urlencode(
         {
             "start_date": START_DATE,
-            "end_date": END_DATE,
+            "end_date": QUERY_END_DATE,
             "page": page,
             "page_size": PAGE_SIZE,
         }
@@ -76,7 +76,7 @@ def compact(value: int) -> str:
     return f"{value:,}"
 
 
-def svg_card(totals: dict[str, int]) -> str:
+def svg_card(totals: dict[str, int], actual_start_date: str, actual_end_date: str) -> str:
     tokens = totals["total_tokens"]
     prompt = totals["total_prompt_tokens"]
     completion = totals["total_completion_tokens"]
@@ -114,7 +114,7 @@ def svg_card(totals: dict[str, int]) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="190" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
 <title id="title">LiteLLM global usage</title>
-<desc id="desc">Aggregate LiteLLM usage from {START_DATE} through {END_DATE}.</desc>
+<desc id="desc">Aggregate LiteLLM usage from {actual_start_date} through {actual_end_date}.</desc>
 <style>
   .bg {{ fill: #0d1117; }}
   .panel {{ fill: #161b22; stroke: #30363d; }}
@@ -134,7 +134,7 @@ def svg_card(totals: dict[str, int]) -> str:
 <rect class="panel" x="1" y="1" width="898" height="188" rx="11"/>
 <text class="heading" x="36" y="46">Global Usage</text>
 {''.join(blocks)}
-<text class="foot-cn" x="36" y="158">{html.escape(coverage_cn)} · 耗时仅统计成功的非内部请求 · 统计范围：{START_DATE} — {END_DATE} UTC</text>
+<text class="foot-cn" x="36" y="158">{html.escape(coverage_cn)} · 耗时仅统计成功的非内部请求 · 统计范围：{actual_start_date} — {actual_end_date} UTC</text>
 <text class="foot" x="36" y="176">{html.escape(coverage_en)} · Successful non-internal request time only · Range: {START_DATE} — {END_DATE} UTC</text>
 </svg>
 """
@@ -150,6 +150,7 @@ def main() -> None:
     page = 1
     total_pages = None
     successful_count_available = True
+    active_dates: set[str] = set()
     max_pages = 1000
 
     while True:
@@ -157,6 +158,25 @@ def main() -> None:
             raise RuntimeError("Pagination exceeded the safety limit")
         response = fetch_page(base_url, api_key, page)
         metadata = response["metadata"]
+
+        # Track the first and last UTC dates that contain at least one request.
+        daily_results = response.get("results")
+        if not isinstance(daily_results, list):
+            raise RuntimeError("LiteLLM API response is missing daily results")
+        for item in daily_results:
+            if not isinstance(item, dict):
+                continue
+            metrics = item.get("metrics")
+            if not isinstance(metrics, dict) or number(metrics.get("api_requests", 0)) <= 0:
+                continue
+            request_date = item.get("date")
+            if not isinstance(request_date, str):
+                raise RuntimeError("LiteLLM API returned a request date in an invalid format")
+            try:
+                datetime.strptime(request_date, "%Y-%m-%d")
+            except ValueError:
+                raise RuntimeError("LiteLLM API returned a request date in an invalid format") from None
+            active_dates.add(request_date)
 
         if total_pages is None:
             total_pages = number(metadata.get("total_pages", 1))
@@ -182,13 +202,18 @@ def main() -> None:
             break
         page += 1
 
+    if not active_dates:
+        raise RuntimeError("No request logs were found from the configured start date")
+    actual_start_date = min(active_dates)
+    actual_end_date = max(active_dates)
+
     # A missing successful-request count is displayed as unavailable, not fabricated.
     if not successful_count_available:
         totals.pop("total_successful_requests", None)
 
     output = Path("dist/litellm-usage.svg")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(svg_card(totals), encoding="utf-8")
+    output.write_text(svg_card(totals, actual_start_date, actual_end_date), encoding="utf-8")
     print(f"Generated {output}")
 
 
