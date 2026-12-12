@@ -135,7 +135,7 @@ def svg_card(totals: dict[str, int], actual_start_date: str, actual_end_date: st
 <text class="heading" x="36" y="46">Global Usage</text>
 {''.join(blocks)}
 <text class="foot-cn" x="36" y="158">{html.escape(coverage_cn)} · 耗时仅统计成功的非内部请求 · 统计范围：{actual_start_date} — {actual_end_date} UTC</text>
-<text class="foot" x="36" y="176">{html.escape(coverage_en)} · Successful non-internal request time only · Range: {START_DATE} — {END_DATE} UTC</text>
+<text class="foot" x="36" y="176">{html.escape(coverage_en)} · Successful non-internal request time only · Range: {actual_start_date} — {actual_end_date} UTC</text>
 </svg>
 """
 
